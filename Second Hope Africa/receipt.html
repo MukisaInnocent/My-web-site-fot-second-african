@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donation Receipt | Second Hope of Africa</title>
+<style>
+  body {font-family: Arial; background:#eef4f8; margin:0; padding:0;}
+  .container {max-width:700px; margin:50px auto; background:white; padding:30px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.1);} 
+  h1, h2 {text-align:center; color:#005a80;} 
+  .receipt-box {border:2px solid #0077aa; padding:20px; border-radius:10px; background:#f8fcff; margin-top:20px;} 
+  .label {font-weight:bold; color:#003d5c;} 
+  .download-btn {margin-top:30px; background:#ff6b35; padding:15px; border:none; color:white; width:100%; border-radius:8px; font-size:1.2rem; cursor:pointer;} 
+  .download-btn:hover {background:#e55825;} 
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Thank You for Your Donation!</h1>
+  <p style="text-align:center">Your generosity is making a meaningful difference.</p>
+
+  <h2>Donation Receipt</h2>
+
+  <div class="receipt-box">
+    <p><span class="label">Receipt ID:</span> <span id="rID"></span></p>
+    <p><span class="label">Donor Name:</span> <span id="rName"></span></p>
+    <p><span class="label">Email:</span> <span id="rEmail"></span></p>
+    <p><span class="label">Amount Donated:</span> $<span id="rAmount"></span></p>
+    <p><span class="label">Payment Method:</span> <span id="rPayment"></span></p>
+    <p><span class="label">Date:</span> <span id="rDate"></span></p>
+
+    <hr style="margin:20px 0;">
+
+    <h3>Organization Details</h3>
+    <p><span class="label">Name:</span> Second Hope of Africa</p>
+    <p><span class="label">Address:</span> Kampala, Uganda</p>
+    <p><span class="label">Email:</span> info@secondhopeafrica.org</p>
+    <p><span class="label">Registration No.:</span> SHOA-REG-2025</p>
+  </div>
+
+  <button class="download-btn" onclick="window.print()">Download Receipt</button>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  document.getElementById('rID').innerText = 'SHA-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('rName').innerText = params.get('name');
+  document.getElementById('rEmail').innerText = params.get('email');
+  document.getElementById('rAmount').innerText = params.get('amount');
+  document.getElementById('rPayment').innerText = params.get('payment');
+  document.getElementById('rDate').innerText = new Date().toLocaleString();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Donate | Second Hope of Africa</title>
+<style>
+  body {font-family: Arial; background:#f5f5f5; margin:0; padding:0;}
+  .box {max-width:600px; margin:60px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 0 12px rgba(0,0,0,0.12);} 
+  label {display:block; margin-top:12px; font-weight:bold;}
+  input, select {width:100%; padding:12px; margin-top:6px; border-radius:6px; border:1px solid #ccc;}
+  button {margin-top:25px; width:100%; padding:14px; background:#0077cc; color:#fff; border:none; border-radius:8px; font-size:17px; cursor:pointer;}
+  button:hover{background:#005fa3;}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2 style="text-align:center; color:#0b5c8c">Make a Donation</h2>
+  <form id="donationForm">
+    <label>Full Name</label>
+    <input type="text" name="name" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Donation Amount (USD)</label>
+    <input type="number" name="amount" required>
+
+    <label>Payment Method</label>
+    <select name="payment" required>
+      <option value="Bank Transfer">Bank Transfer</option>
+      <option value="Mobile Money">Mobile Money</option>
+      <option value="Credit/Debit Card">Credit/Debit Card</option>
+    </select>
+
+    <button type="submit">Proceed to Donate</button>
+  </form>
+</div>
+
+<script>
+  document.getElementById('donationForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    const name = this.name.value;
+    const email = this.email.value;
+    const amount = this.amount.value;
+    const payment = this.payment.value;
+
+    const url = `receipt.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&amount=${encodeURIComponent(amount)}&payment=${encodeURIComponent(payment)}`;
+    window.location.href = url;
+  });
+</script>
+
+</body>
+</html>
